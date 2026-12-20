@@ -23,6 +23,7 @@ h2{font-size:1.45rem;margin:1.7rem 0 .4rem}p{margin:.5rem 0}
 <section>
 <h2>Your account and security</h2>
 <p>We use Sign in with Apple and Firebase Authentication to identify your CROSSMAP account and reconnect it to your saved progress. Apple supplies an account identifier. Firebase provides an authentication identifier and verifies your sign-in. Apple App Attest and Firebase App Check help us verify that requests come from the app and protect accounts from misuse.</p>
+<p>Firebase Authentication also collects technical diagnostics for analysis. Its <a href="https://firebase.google.com/docs/ios/app-store-data-collection">iOS SDK</a> identifies this diagnostic data separately from the user ID used to sign in. App Check uses attestation and assertion data from Apple App Attest to verify requests.</p>
 <p>Online services process connection details, including IP addresses, request times and technical error information, to deliver requests, troubleshoot failures and protect the service. The game service uses Google Cloud Run and Firestore in Singapore. Apple, Google and other providers may also process information in other countries.</p>
 </section>
 <section>
@@ -33,7 +34,8 @@ h2{font-size:1.45rem;margin:1.7rem 0 .4rem}p{margin:.5rem 0}
 <section>
 <h2>Purchases and optional voice chat</h2>
 <p>Apple processes payments. The app checks signed purchase records and uses transaction identifiers, product information and refund status to validate purchases and prevent duplicate processing. For a room purchase, the service receives the signed transaction and checks it against the room and account. Voluntary developer support has no effect on game access, outcomes or rewards.</p>
-<p>Where available, Friends Voice uses account, room, transaction, activation and expiry information to check access to a two-hour room session. When you grant microphone access and unmute, LiveKit carries your voice to other participants. LiveKit also processes connection information needed to carry the call. You can mute, leave the room or change microphone access in iOS Settings. Other players can hear what you say, so avoid sharing private information.</p>
+<p>Where available, Friends Voice uses account, room, transaction, activation and expiry information to check access to a two-hour room session. When you grant microphone access and unmute, LiveKit carries your voice to other participants. You can mute, leave the room or change microphone access in iOS Settings. Other players can hear what you say, so avoid sharing private information.</p>
+<p>For each voice session, the service gives LiveKit a room identifier and a participant identifier specific to that room access period. The game service can associate these with a player to manage access and disconnect the room when the paid period ends. LiveKit uses information such as device model, operating system version and connection quality to deliver calls and diagnose problems. The <a href="https://docs.livekit.io/testing/observability/data-residency/">project data region</a> for session analytics is the United States. Live audio may travel through servers closer to the participants. CROSSMAP does not enable call recording or transcription.</p>
 </section>
 <section>
 <h2>On your phone, weather and sharing</h2>
